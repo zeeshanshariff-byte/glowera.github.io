@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GlowEra - Premium glow up products for men and women. Discover skincare, grooming, fitness, haircare, and self-care tools that transform your confidence.">
+  <meta name="keywords" content="glow up products, skincare, grooming, fitness, haircare, self-care, men grooming, women skincare">
+  <meta name="author" content="GlowEra">
+  <meta name="robots" content="index, follow">
+  <title>GlowEra | Premium Glow Up Products for Men &amp; Women</title><!-- Open Graph -->
+  <meta property="og:title" content="GlowEra | Premium Glow Up Products">
+  <meta property="og:description" content="Discover curated glow up products that transform your confidence.">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            charcoal: '#1A1A1A',
+            gold: '#C9A962',
+            'gold-light': '#E8D5A3',
+            beige: '#E8E4DD',
+            'warm-gray': '#6B6B6B'
+          },
+          fontFamily: {
+            display: ['Cormorant Garamond', 'serif'],
+            body: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .app-wrapper { min-height: 100%; width: 100%; }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    
+    @keyframes pulse-gold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 98, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(201, 169, 98, 0); }
+    }
+    
+    .animate-fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .animate-delay-100 { animation-delay: 0.1s; }
+    .animate-delay-200 { animation-delay: 0.2s; }
+    .animate-delay-300 { animation-delay: 0.3s; }
+    .animate-delay-400 { animation-delay: 0.4s; }
+    
+    .shimmer-bg {
+      background: linear-gradient(90deg, transparent 0%, rgba(201, 169, 98, 0.1) 50%, transparent 100%);
+      background-size: 200% 100%;
+      animation: shimmer 3s infinite;
+    }
+    
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+    
+    .product-card {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .product-card:hover {
+      transform: translateY(-8px);
+    }
+    
+    .category-card {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .category-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201, 169, 98, 0) 0%, rgba(201, 169, 98, 0.1) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .category-card:hover::after {
+      opacity: 1;
+    }
+    
+    .trust-icon {
+      animation: pulse-gold 2s infinite;
+    }
+    
+    .scroll-indicator {
+      animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+      40% { transform: translateY(-10px) translateX(-50%); }
+      60% { transform: translateY(-5px) translateX(-50%); }
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: currentColor;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .glass-effect {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF8F5; }
+    ::-webkit-scrollbar-thumb { background: #C9A962; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B8984F; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full font-body bg-cream text-charcoal">
+  <div class="app-wrapper overflow-auto"><!-- Navigation -->
+   <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-cream/95 glass-effect">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16 md:h-20"><a href="#" class="font-display text-2xl md:text-3xl font-bold tracking-wide"> <span class="text-charcoal">Glow</span><span class="text-gold">Era</span> </a>
+      <div class="hidden md:flex items-center space-x-8"><a href="#categories" class="nav-link text-sm font-medium text-warm-gray hover:text-charcoal transition-colors">Categories</a> <a href="#trending" class="nav-link text-sm font-medium text-warm-gray hover:text-charcoal transition-colors">Trending</a> <a href="#for-men" class="nav-link text-sm font-medium text-warm-gray hover:text-charcoal transition-colors">For Men</a> <a href="#for-women" class="nav-link text-sm font-medium text-warm-gray hover:text-charcoal transition-colors">For Women</a> <a href="#blog" class="nav-link text-sm font-medium text-warm-gray hover:text-charcoal transition-colors">Blog</a>
+      </div><button id="mobile-menu-btn" class="md:hidden p-2">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream border-t border-beige">
+     <div class="px-4 py-4 space-y-3"><a href="#categories" class="block py-2 text-warm-gray hover:text-charcoal">Categories</a> <a href="#trending" class="block py-2 text-warm-gray hover:text-charcoal">Trending</a> <a href="#for-men" class="block py-2 text-warm-gray hover:text-charcoal">For Men</a> <a href="#for-women" class="block py-2 text-warm-gray hover:text-charcoal">For Women</a> <a href="#blog" class="block py-2 text-warm-gray hover:text-charcoal">Blog</a>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section class="relative min-h-[600px] md:min-h-[700px] flex items-center justify-center overflow-hidden pt-16 md:pt-20"><!-- Animated Background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-cream via-beige/30 to-cream"></div>
+    <div class="absolute inset-0 opacity-30">
+     <div class="absolute top-20 left-10 w-72 h-72 bg-gold/20 rounded-full blur-3xl animate-pulse"></div>
+     <div class="absolute bottom-20 right-10 w-96 h-96 bg-gold/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gold/5 rounded-full blur-3xl"></div>
+    </div><!-- Decorative Elements -->
+    <div class="absolute top-32 right-20 hidden lg:block">
+     <svg class="w-24 h-24 text-gold/20" viewbox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="0.5" /> <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="0.5" /> <circle cx="50" cy="50" r="25" fill="none" stroke="currentColor" stroke-width="0.5" />
+     </svg>
+    </div>
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+     <div class="animate-fade-in-up opacity-0"><span class="inline-block px-4 py-1.5 bg-gold/10 text-gold text-xs font-semibold tracking-widest uppercase rounded-full mb-6"> ✨ Curated for Your Best Self </span>
+     </div>
+     <h1 id="hero-headline" class="animate-fade-in-up opacity-0 animate-delay-100 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">Upgrade Your Glow.<br><span class="text-gold">Elevate Your Life.</span></h1>
+     <p id="hero-subheadline" class="animate-fade-in-up opacity-0 animate-delay-200 text-lg md:text-xl text-warm-gray max-w-2xl mx-auto mb-10 leading-relaxed">Discover premium glow-up products trusted by thousands. Transform your confidence with our expertly curated collection of skincare, grooming, and self-care essentials.</p>
+     <div class="animate-fade-in-up opacity-0 animate-delay-300 flex flex-col sm:flex-row items-center justify-center gap-4"><a href="#trending" id="cta-button" class="btn-primary inline-flex items-center px-8 py-4 bg-charcoal text-cream font-semibold rounded-full hover:bg-gold transition-colors group"> <span>Shop Best Picks</span>
+       <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+       </svg></a> <a href="#trust" class="inline-flex items-center text-warm-gray hover:text-charcoal font-medium transition-colors">
+       <svg class="w-5 h-5 mr-2" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+       </svg> Why Trust Us </a>
+     </div><!-- Social Proof -->
+     <div class="animate-fade-in-up opacity-0 animate-delay-400 mt-12 flex items-center justify-center gap-8 text-sm text-warm-gray">
+      <div class="flex items-center">
+       <div class="flex -space-x-2">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center text-xs text-charcoal font-bold">
+         J
+        </div>
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-charcoal to-warm-gray flex items-center justify-center text-xs text-cream font-bold">
+         M
+        </div>
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-beige to-cream flex items-center justify-center text-xs text-charcoal font-bold border border-gold/30">
+         S
+        </div>
+       </div><span class="ml-3">10K+ Happy Customers</span>
+      </div>
+      <div class="hidden sm:flex items-center">
+       <div class="flex text-gold">
+        <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+       </div><span class="ml-2">4.9/5 Average Rating</span>
+      </div>
+     </div>
+    </div><!-- Scroll Indicator -->
+    <div class="scroll-indicator absolute bottom-8 left-1/2 -translate-x-1/2">
+     <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+     </svg>
+    </div>
+   </section><!-- Featured Categories -->
+   <section id="categories" class="py-20 md:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block px-3 py-1 bg-gold/10 text-gold text-xs font-semibold tracking-widest uppercase rounded-full mb-4"> Explore </span>
+      <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Shop by Category</h2>
+      <p class="text-warm-gray max-w-2xl mx-auto">Find exactly what you need for your glow-up journey. Each category features our top-rated picks.</p>
+     </div>
+     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6"><!-- Category 1 --> <a href="#trending" class="category-card group bg-gradient-to-br from-cream to-beige/50 rounded-2xl p-6 md:p-8 text-center hover:shadow-xl transition-all duration-300 border border-beige/50">
+       <div class="w-16 h-16 md:w-20 md:h-20 mx-auto mb-4 bg-white rounded-2xl flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
+        <svg class="w-8 h-8 md:w-10 md:h-10 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+        </svg>
+       </div><h3 class="font-display text-lg md:text-xl font-semibold mb-1">Skincare</h3><p class="text-sm text-warm-gray">Essentials</p></a> <!-- Category 2 --> <a href="#trending" class="category-card group bg-gradient-to-br from-cream to-beige/50 rounded-2xl p-6 md:p-8 text-center hover:shadow-xl transition-all duration-300 border border-beige/50">
+       <div class="w-16 h-16 md:w-20 md:h-20 mx-auto mb-4 bg-white rounded-2xl flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
+        <svg class="w-8 h-8 md:w-10 md:h-10 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+       </div><h3 class="font-display text-lg md:text-xl font-semibold mb-1">Grooming</h3><p class="text-sm text-warm-gray">Must-Haves</p></a> <!-- Category 3 --> <a href="#trending" class="category-card group bg-gradient-to-br from-cream to-beige/50 rounded-2xl p-6 md:p-8 text-center hover:shadow-xl transition-all duration-300 border border-beige/50">
+       <div class="w-16 h-16 md:w-20 md:h-20 mx-auto mb-4 bg-white rounded-2xl flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
+        <svg class="w-8 h-8 md:w-10 md:h-10 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+       </div><h3 class="font-display text-lg md:text-xl font-semibold mb-1">Fitness</h3><p class="text-sm text-warm-gray">&amp; Body</p></a> <!-- Category 4 --> <a href="#trending" class="category-card group bg-gradient-to-br from-cream to-beige/50 rounded-2xl p-6 md:p-8 text-center hover:shadow-xl transition-all duration-300 border border-beige/50">
+       <div class="w-16 h-16 md:w-20 md:h-20 mx-auto mb-4 bg-white rounded-2xl flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
+        <svg class="w-8 h-8 md:w-10 md:h-10 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        </svg>
+       </div><h3 class="font-display text-lg md:text-xl font-semibold mb-1">Hair</h3><p class="text-sm text-warm-gray">&amp; Styling</p></a> <!-- Category 5 --> <a href="#trending" class="category-card group bg-gradient-to-br from-cream to-beige/50 rounded-2xl p-6 md:p-8 text-center hover:shadow-xl transition-all duration-300 border border-beige/50 col-span-2 md:col-span-1">
+       <div class="w-16 h-16 md:w-20 md:h-20 mx-auto mb-4 bg-white rounded-2xl flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
+        <svg class="w-8 h-8 md:w-10 md:h-10 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+       </div><h3 class="font-display text-lg md:text-xl font-semibold mb-1">Self-Care</h3><p class="text-sm text-warm-gray">Tools</p></a>
+     </div>
+    </div>
+   </section><!-- Trending Products -->
+   <section id="trending" class="py-20 md:py-28 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-12">
+      <div><span class="inline-block px-3 py-1 bg-gold/10 text-gold text-xs font-semibold tracking-widest uppercase rounded-full mb-4"> 🔥 Hot Right Now </span>
+       <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold">Trending Products</h2>
+      </div>
+      <p class="text-warm-gray mt-4 md:mt-0 max-w-md">Our most popular picks, loved by thousands. Updated weekly based on real customer favorites.</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"><!-- Product Card 1 -->
+      <article class="product-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl border border-beige/30">
+       <div class="relative">
+        <div class="aspect-[4/3] bg-gradient-to-br from-beige to-cream flex items-center justify-center">
+         <div class="text-center">
+          <div class="w-24 h-24 mx-auto bg-white/80 rounded-full flex items-center justify-center mb-3">
+           <svg class="w-12 h-12 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+           </svg>
+          </div><span class="text-sm text-warm-gray">Product Image</span>
+         </div>
+        </div><span class="absolute top-4 left-4 px-3 py-1 bg-gold text-charcoal text-xs font-bold rounded-full">BESTSELLER</span>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-1 mb-2">
+         <div class="flex text-gold">
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+         </div><span class="text-xs text-warm-gray">(2,847 reviews)</span>
+        </div>
+        <h3 class="font-display text-xl font-bold mb-2">Vitamin C Brightening Serum</h3>
+        <p class="text-warm-gray text-sm mb-4">Transform dull skin into radiant, glowing complexion in just 2 weeks.</p>
+        <ul class="space-y-2 mb-6">
+         <li class="flex items-start text-sm">
+          <svg class="w-4 h-4 text-gold mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg><span>20% Vitamin C concentration</span></li>
+         <li class="flex items-start text-sm">
+          <svg class="w-4 h-4 text-gold mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg><span>Reduces dark spots &amp; hyperpigmentation</span></li>
+         <li class="flex items-start text-sm">
+          <svg class="w-4 h-4 text-gold mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg><span>Boosts collagen production</span></li>
+         <li class="flex items-start text-sm">
+          <svg class="w-4 h-4 text-gold mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg><span>Suitable for all skin types</span></li>
+        </ul><a href="#" class="affiliate-link block w-full py-3 bg-charcoal text-cream text-center font-semibold rounded-full hover:bg-gold transition-colors" data-product="vitamin-c-serum"> Check Price on Amazon → </a>
+       </div>
+      </article><!-- Product Card 2 -->
+      <article class="product-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl border border-beige/30">
+       <div class="relative">
+        <div class="aspect-[4/3] bg-gradient-to-br from-beige to-cream flex items-center justify-center">
+         <div class="text-center">
+          <div class="w-24 h-24 mx-auto bg-white/80 rounded-full flex items-center justify-center mb-3">
+           <svg class="w-12 h-12 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+           </svg>
+          </div><span class="text-sm text-warm-gray">Product Image</span>
+         </div>
+        </div><span class="absolute top-4 left-4 px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-full">LIMITED</span>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-1 mb-2">
+         <div class="flex text-gold">
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+         </div><span class="text-xs text-warm-gray">(1,923 reviews)</span>
+        </div>
+        <h3 class="font-display text-xl font-bold mb-2">Professional Beard Grooming Kit</h3>
+        <p class="text-warm-gray text-sm mb-4">Everything you need for a perfectly styled, healthy beard.</p>
+        <ul class="space-y-2 mb-6">
+         <li class="flex items-start text-sm">
+          <svg class="w-4 h-4 text-gold mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg><span>Premium stainless steel scissors</span></li>
+         <li class="flex items-start text-sm">
+          <svg class="w-4 h-4 text-gold mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg><span>Natural beard oil &amp; balm included</span></li>
+         <li class="flex items-start text-sm">
+          <svg class="w-4 h-4 text-gold mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg><span>Boar bristle brush &amp; wooden comb</span></li>
+         <li class="flex items-start text-sm">
+          <svg class="w-4 h-4 text-gold mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg><span>Luxury travel case</span></li>
+        </ul><a href="#" class="affiliate-link block w-full py-3 bg-charcoal text-cream text-center font-semibold rounded-full hover:bg-gold transition-colors" data-product="beard-kit"> Check Price on Amazon → </a>
+       </div>
+      </article><!-- Product Card 3 -->
+      <article class="product-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl border border-beige/30">
+       <div class="relative">
+        <div class="aspect-[4/3] bg-gradient-to-br from-beige to-cream flex items-center justify-center">
+         <div class="text-center">
+          <div class="w-24 h-24 mx-auto bg-white/80 rounded-full flex items-center justify-center mb-3">
+           <svg class="w-12 h-12 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+           </svg>
+          </div><span class="text-sm text-warm-gray">Product Image</span>
+         </div>
+        </div><span class="absolute top-4 left-4 px-3 py-1 bg-emerald-500 text-white text-xs font-bold rounded-full">TOP RATED</span>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-1 mb-2">
+         <div class="flex text-gold">
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+         </div><span class="text-xs text-warm-gray">(3,156 reviews)</span>
+        </div>
+        <h3 class="font-display text-xl font-bold mb-2">LED Light Therapy Face Mask</h3>
+        <p class="text-warm-gray text-sm mb-4">Spa-quality treatment at home. Reduces acne, wrinkles, and inflammation.</p>
+        <ul class="space-y-2 mb-6">
+         <li class="flex items-start text-sm">
+          <svg class="w-4 h-4 text-gold mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg><span>7 color LED wavelengths</span></li>
+         <li class="flex items-start text-sm">
+          <svg class="w-4 h-4 text-gold mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg><span>FDA-cleared technology</span></li>
+         <li class="flex items-start text-sm">
+          <svg class="w-4 h-4 text-gold mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg><span>Results visible in 4 weeks</span></li>
+         <li class="flex items-start text-sm">
+          <svg class="w-4 h-4 text-gold mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg><span>Wireless &amp; rechargeable</span></li>
+        </ul><a href="#" class="affiliate-link block w-full py-3 bg-charcoal text-cream text-center font-semibold rounded-full hover:bg-gold transition-colors" data-product="led-mask"> Check Price on Amazon → </a>
+       </div>
+      </article>
+     </div>
+    </div>
+   </section><!-- Best for Men -->
+   <section id="for-men" class="py-20 md:py-28 bg-charcoal text-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block px-3 py-1 bg-gold/20 text-gold text-xs font-semibold tracking-widest uppercase rounded-full mb-4"> For Him </span>
+      <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Best for Men</h2>
+      <p class="text-warm-gray max-w-2xl mx-auto">Elevate your grooming game with products designed specifically for men.</p>
+     </div>
+     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6"><!-- Men Product 1 --> <a href="#" class="affiliate-link group" data-product="mens-moisturizer">
+       <div class="bg-warm-gray/20 rounded-2xl p-4 hover:bg-warm-gray/30 transition-colors">
+        <div class="aspect-square bg-gradient-to-br from-warm-gray/30 to-charcoal rounded-xl mb-4 flex items-center justify-center">
+         <svg class="w-12 h-12 text-gold/60" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+         </svg>
+        </div>
+        <h3 class="font-semibold text-sm mb-1 group-hover:text-gold transition-colors">Daily Moisturizer SPF 30</h3>
+        <p class="text-xs text-warm-gray">Anti-aging + sun protection</p>
+        <div class="flex items-center mt-2 text-gold text-xs">
+         ⭐ 4.8 <span class="text-warm-gray ml-1">(1.2k)</span>
+        </div>
+       </div></a> <!-- Men Product 2 --> <a href="#" class="affiliate-link group" data-product="mens-face-wash">
+       <div class="bg-warm-gray/20 rounded-2xl p-4 hover:bg-warm-gray/30 transition-colors">
+        <div class="aspect-square bg-gradient-to-br from-warm-gray/30 to-charcoal rounded-xl mb-4 flex items-center justify-center">
+         <svg class="w-12 h-12 text-gold/60" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+         </svg>
+        </div>
+        <h3 class="font-semibold text-sm mb-1 group-hover:text-gold transition-colors">Charcoal Face Wash</h3>
+        <p class="text-xs text-warm-gray">Deep pore cleansing</p>
+        <div class="flex items-center mt-2 text-gold text-xs">
+         ⭐ 4.7 <span class="text-warm-gray ml-1">(892)</span>
+        </div>
+       </div></a> <!-- Men Product 3 --> <a href="#" class="affiliate-link group" data-product="hair-styling">
+       <div class="bg-warm-gray/20 rounded-2xl p-4 hover:bg-warm-gray/30 transition-colors">
+        <div class="aspect-square bg-gradient-to-br from-warm-gray/30 to-charcoal rounded-xl mb-4 flex items-center justify-center">
+         <svg class="w-12 h-12 text-gold/60" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+         </svg>
+        </div>
+        <h3 class="font-semibold text-sm mb-1 group-hover:text-gold transition-colors">Matte Hair Clay</h3>
+        <p class="text-xs text-warm-gray">Strong hold, natural look</p>
+        <div class="flex items-center mt-2 text-gold text-xs">
+         ⭐ 4.9 <span class="text-warm-gray ml-1">(2.1k)</span>
+        </div>
+       </div></a> <!-- Men Product 4 --> <a href="#" class="affiliate-link group" data-product="cologne">
+       <div class="bg-warm-gray/20 rounded-2xl p-4 hover:bg-warm-gray/30 transition-colors">
+        <div class="aspect-square bg-gradient-to-br from-warm-gray/30 to-charcoal rounded-xl mb-4 flex items-center justify-center">
+         <svg class="w-12 h-12 text-gold/60" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707" />
+         </svg>
+        </div>
+        <h3 class="font-semibold text-sm mb-1 group-hover:text-gold transition-colors">Premium Cologne</h3>
+        <p class="text-xs text-warm-gray">Long-lasting signature scent</p>
+        <div class="flex items-center mt-2 text-gold text-xs">
+         ⭐ 4.8 <span class="text-warm-gray ml-1">(1.5k)</span>
+        </div>
+       </div></a> <!-- Men Product 5 --> <a href="#" class="affiliate-link group col-span-2 md:col-span-1" data-product="electric-trimmer">
+       <div class="bg-warm-gray/20 rounded-2xl p-4 hover:bg-warm-gray/30 transition-colors">
+        <div class="aspect-square bg-gradient-to-br from-warm-gray/30 to-charcoal rounded-xl mb-4 flex items-center justify-center">
+         <svg class="w-12 h-12 text-gold/60" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div>
+        <h3 class="font-semibold text-sm mb-1 group-hover:text-gold transition-colors">Electric Trimmer Pro</h3>
+        <p class="text-xs text-warm-gray">Precision grooming</p>
+        <div class="flex items-center mt-2 text-gold text-xs">
+         ⭐ 4.9 <span class="text-warm-gray ml-1">(3.4k)</span>
+        </div>
+       </div></a>
+     </div>
+    </div>
+   </section><!-- Best for Women -->
+   <section id="for-women" class="py-20 md:py-28 bg-gradient-to-b from-beige/30 to-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block px-3 py-1 bg-gold/10 text-gold text-xs font-semibold tracking-widest uppercase rounded-full mb-4"> For Her </span>
+      <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Best for Women</h2>
+      <p class="text-warm-gray max-w-2xl mx-auto">Discover beauty essentials that enhance your natural glow.</p>
+     </div>
+     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6"><!-- Women Product 1 --> <a href="#" class="affiliate-link group" data-product="retinol-serum">
+       <div class="bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition-all border border-beige/50">
+        <div class="aspect-square bg-gradient-to-br from-gold/10 to-beige rounded-xl mb-4 flex items-center justify-center">
+         <svg class="w-12 h-12 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+         </svg>
+        </div>
+        <h3 class="font-semibold text-sm mb-1 group-hover:text-gold transition-colors">Retinol Night Serum</h3>
+        <p class="text-xs text-warm-gray">Anti-wrinkle treatment</p>
+        <div class="flex items-center mt-2 text-gold text-xs">
+         ⭐ 4.9 <span class="text-warm-gray ml-1">(4.2k)</span>
+        </div>
+       </div></a> <!-- Women Product 2 --> <a href="#" class="affiliate-link group" data-product="jade-roller">
+       <div class="bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition-all border border-beige/50">
+        <div class="aspect-square bg-gradient-to-br from-gold/10 to-beige rounded-xl mb-4 flex items-center justify-center">
+         <svg class="w-12 h-12 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+         </svg>
+        </div>
+        <h3 class="font-semibold text-sm mb-1 group-hover:text-gold transition-colors">Jade Roller &amp; Gua Sha</h3>
+        <p class="text-xs text-warm-gray">Facial massage set</p>
+        <div class="flex items-center mt-2 text-gold text-xs">
+         ⭐ 4.8 <span class="text-warm-gray ml-1">(2.8k)</span>
+        </div>
+       </div></a> <!-- Women Product 3 --> <a href="#" class="affiliate-link group" data-product="hair-oil">
+       <div class="bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition-all border border-beige/50">
+        <div class="aspect-square bg-gradient-to-br from-gold/10 to-beige rounded-xl mb-4 flex items-center justify-center">
+         <svg class="w-12 h-12 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+         </svg>
+        </div>
+        <h3 class="font-semibold text-sm mb-1 group-hover:text-gold transition-colors">Argan Hair Oil</h3>
+        <p class="text-xs text-warm-gray">Shine &amp; repair treatment</p>
+        <div class="flex items-center mt-2 text-gold text-xs">
+         ⭐ 4.7 <span class="text-warm-gray ml-1">(1.9k)</span>
+        </div>
+       </div></a> <!-- Women Product 4 --> <a href="#" class="affiliate-link group" data-product="silk-pillowcase">
+       <div class="bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition-all border border-beige/50">
+        <div class="aspect-square bg-gradient-to-br from-gold/10 to-beige rounded-xl mb-4 flex items-center justify-center">
+         <svg class="w-12 h-12 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+         </svg>
+        </div>
+        <h3 class="font-semibold text-sm mb-1 group-hover:text-gold transition-colors">Silk Pillowcase Set</h3>
+        <p class="text-xs text-warm-gray">Beauty sleep essential</p>
+        <div class="flex items-center mt-2 text-gold text-xs">
+         ⭐ 4.9 <span class="text-warm-gray ml-1">(5.1k)</span>
+        </div>
+       </div></a> <!-- Women Product 5 --> <a href="#" class="affiliate-link group col-span-2 md:col-span-1" data-product="lash-serum">
+       <div class="bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition-all border border-beige/50">
+        <div class="aspect-square bg-gradient-to-br from-gold/10 to-beige rounded-xl mb-4 flex items-center justify-center">
+         <svg class="w-12 h-12 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+         </svg>
+        </div>
+        <h3 class="font-semibold text-sm mb-1 group-hover:text-gold transition-colors">Lash Growth Serum</h3>
+        <p class="text-xs text-warm-gray">Fuller, longer lashes</p>
+        <div class="flex items-center mt-2 text-gold text-xs">
+         ⭐ 4.6 <span class="text-warm-gray ml-1">(3.3k)</span>
+        </div>
+       </div></a>
+     </div>
+    </div>
+   </section><!-- Blog Section -->
+   <section id="blog" class="py-20 md:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block px-3 py-1 bg-gold/10 text-gold text-xs font-semibold tracking-widest uppercase rounded-full mb-4"> Glow Up Guide </span>
+      <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Latest from the Blog</h2>
+      <p class="text-warm-gray max-w-2xl mx-auto">Expert tips, product reviews, and glow-up strategies to help you look and feel your best.</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8"><!-- Blog Post 1 -->
+      <article class="group cursor-pointer">
+       <div class="aspect-[16/10] bg-gradient-to-br from-gold/20 to-beige rounded-2xl mb-4 overflow-hidden relative">
+        <div class="absolute inset-0 flex items-center justify-center"><span class="text-6xl">✨</span>
+        </div>
+        <div class="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/10 transition-colors"></div>
+       </div><span class="text-xs font-semibold text-gold uppercase tracking-wider">Product Guide</span>
+       <h3 class="font-display text-xl font-bold mt-2 mb-2 group-hover:text-gold transition-colors">10 Glow Up Products That Actually Work</h3>
+       <p class="text-warm-gray text-sm mb-3">We tested 50+ products so you don't have to. Here are the ones that delivered real results...</p><span class="text-sm font-medium text-charcoal group-hover:text-gold transition-colors inline-flex items-center"> Read More 
+        <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg></span>
+      </article><!-- Blog Post 2 -->
+      <article class="group cursor-pointer">
+       <div class="aspect-[16/10] bg-gradient-to-br from-charcoal/80 to-warm-gray rounded-2xl mb-4 overflow-hidden relative">
+        <div class="absolute inset-0 flex items-center justify-center"><span class="text-6xl">💈</span>
+        </div>
+        <div class="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/10 transition-colors"></div>
+       </div><span class="text-xs font-semibold text-gold uppercase tracking-wider">Men's Guide</span>
+       <h3 class="font-display text-xl font-bold mt-2 mb-2 group-hover:text-gold transition-colors">Men's Grooming Routine for 2026</h3>
+       <p class="text-warm-gray text-sm mb-3">The complete morning and evening routine that takes your look from average to exceptional...</p><span class="text-sm font-medium text-charcoal group-hover:text-gold transition-colors inline-flex items-center"> Read More 
+        <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg></span>
+      </article><!-- Blog Post 3 -->
+      <article class="group cursor-pointer">
+       <div class="aspect-[16/10] bg-gradient-to-br from-beige to-gold/30 rounded-2xl mb-4 overflow-hidden relative">
+        <div class="absolute inset-0 flex items-center justify-center"><span class="text-6xl">💪</span>
+        </div>
+        <div class="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/10 transition-colors"></div>
+       </div><span class="text-xs font-semibold text-gold uppercase tracking-wider">Lifestyle</span>
+       <h3 class="font-display text-xl font-bold mt-2 mb-2 group-hover:text-gold transition-colors">How to Build a Confident Look in 30 Days</h3>
+       <p class="text-warm-gray text-sm mb-3">A day-by-day transformation guide covering skincare, style, fitness, and mindset...</p><span class="text-sm font-medium text-charcoal group-hover:text-gold transition-colors inline-flex items-center"> Read More 
+        <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg></span>
+      </article>
+     </div>
+    </div>
+   </section><!-- Trust Section -->
+   <section id="trust" class="py-20 md:py-28 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block px-3 py-1 bg-gold/10 text-gold text-xs font-semibold tracking-widest uppercase rounded-full mb-4"> Our Promise </span>
+      <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Why Trust GlowEra?</h2>
+      <p class="text-warm-gray max-w-2xl mx-auto">We're committed to helping you make informed decisions about your glow-up journey.</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12"><!-- Trust Pillar 1 -->
+      <div class="text-center">
+       <div class="trust-icon w-20 h-20 mx-auto mb-6 bg-white rounded-2xl flex items-center justify-center shadow-lg">
+        <svg class="w-10 h-10 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+       </div>
+       <h3 class="font-display text-2xl font-bold mb-3">Honest Reviews</h3>
+       <p class="text-warm-gray">We test every product ourselves and share authentic results—the good, the bad, and everything in between.</p>
+      </div><!-- Trust Pillar 2 -->
+      <div class="text-center">
+       <div class="trust-icon w-20 h-20 mx-auto mb-6 bg-white rounded-2xl flex items-center justify-center shadow-lg" style="animation-delay: 0.5s;">
+        <svg class="w-10 h-10 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+        </svg>
+       </div>
+       <h3 class="font-display text-2xl font-bold mb-3">Research-Based</h3>
+       <p class="text-warm-gray">Our recommendations are backed by dermatological research, ingredient analysis, and real customer feedback.</p>
+      </div><!-- Trust Pillar 3 -->
+      <div class="text-center">
+       <div class="trust-icon w-20 h-20 mx-auto mb-6 bg-white rounded-2xl flex items-center justify-center shadow-lg" style="animation-delay: 1s;">
+        <svg class="w-10 h-10 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+       </div>
+       <h3 class="font-display text-2xl font-bold mb-3">Community Driven</h3>
+       <p class="text-warm-gray">Over 10,000 happy customers have transformed their confidence with products we've recommended.</p>
+      </div>
+     </div><!-- Stats Bar -->
+     <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 bg-white rounded-3xl p-8 shadow-sm border border-beige/50">
+      <div class="text-center">
+       <div class="font-display text-3xl md:text-4xl font-bold text-gold mb-1">
+        500+
+       </div>
+       <div class="text-sm text-warm-gray">
+        Products Tested
+       </div>
+      </div>
+      <div class="text-center">
+       <div class="font-display text-3xl md:text-4xl font-bold text-gold mb-1">
+        10K+
+       </div>
+       <div class="text-sm text-warm-gray">
+        Happy Customers
+       </div>
+      </div>
+      <div class="text-center">
+       <div class="font-display text-3xl md:text-4xl font-bold text-gold mb-1">
+        4.9★
+       </div>
+       <div class="text-sm text-warm-gray">
+        Average Rating
+       </div>
+      </div>
+      <div class="text-center">
+       <div class="font-display text-3xl md:text-4xl font-bold text-gold mb-1">
+        50+
+       </div>
+       <div class="text-sm text-warm-gray">
+        Expert Guides
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Newsletter Section -->
+   <section id="newsletter" class="py-20 md:py-28 bg-charcoal text-cream relative overflow-hidden"><!-- Decorative Background -->
+    <div class="absolute inset-0 opacity-10">
+     <div class="absolute top-0 left-1/4 w-96 h-96 bg-gold rounded-full blur-3xl"></div>
+     <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-gold rounded-full blur-3xl"></div>
+    </div>
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center"><span class="inline-block px-3 py-1 bg-gold/20 text-gold text-xs font-semibold tracking-widest uppercase rounded-full mb-4"> ✉️ Join 10,000+ Subscribers </span>
+     <h2 id="newsletter-headline" class="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Get Weekly Glow Up Tips</h2>
+     <p class="text-warm-gray max-w-2xl mx-auto mb-8">Exclusive product deals, skincare routines, and transformation tips delivered to your inbox every week. No spam, just glow.</p>
+     <form id="newsletter-form" class="max-w-md mx-auto">
+      <div class="flex flex-col sm:flex-row gap-3"><input type="email" id="email-input" placeholder="Enter your email" required class="flex-1 px-6 py-4 bg-warm-gray/20 border border-warm-gray/30 rounded-full text-cream placeholder-warm-gray focus:outline-none focus:border-gold transition-colors"> <button type="submit" id="subscribe-btn" class="btn-primary px-8 py-4 bg-gold text-charcoal font-semibold rounded-full hover:bg-gold-light transition-colors disabled:opacity-50 disabled:cursor-not-allowed"> Subscribe </button>
+      </div>
+      <p id="form-message" class="mt-4 text-sm hidden"></p>
+     </form>
+     <p class="mt-6 text-xs text-warm-gray">🔒 We respect your privacy. Unsubscribe anytime.</p>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-charcoal text-cream py-16 border-t border-warm-gray/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12"><!-- Brand Column -->
+      <div class="md:col-span-2"><a href="#" class="font-display text-3xl font-bold tracking-wide inline-block mb-4"> <span class="text-cream">Glow</span><span class="text-gold">Era</span> </a>
+       <p class="text-warm-gray mb-6 max-w-md">Helping you discover the best glow-up products for your journey to confidence. Curated with care, backed by research.</p>
+       <div class="flex space-x-4"><a href="#" class="w-10 h-10 bg-warm-gray/20 rounded-full flex items-center justify-center hover:bg-gold hover:text-charcoal transition-colors" aria-label="Instagram">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+         </svg></a> <a href="#" class="w-10 h-10 bg-warm-gray/20 rounded-full flex items-center justify-center hover:bg-gold hover:text-charcoal transition-colors" aria-label="TikTok">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" />
+         </svg></a> <a href="#" class="w-10 h-10 bg-warm-gray/20 rounded-full flex items-center justify-center hover:bg-gold hover:text-charcoal transition-colors" aria-label="Pinterest">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 0a12 12 0 00-4.37 23.17c-.1-.94-.2-2.4.04-3.44l1.4-5.96s-.36-.72-.36-1.78c0-1.66.97-2.9 2.17-2.9 1.02 0 1.52.77 1.52 1.7 0 1.03-.66 2.58-1 4.01-.28 1.2.6 2.17 1.78 2.17 2.14 0 3.78-2.26 3.78-5.52 0-2.89-2.08-4.91-5.04-4.91-3.44 0-5.46 2.58-5.46 5.24 0 1.04.4 2.15.9 2.76.1.12.11.22.08.34l-.34 1.36c-.05.22-.18.26-.41.16-1.54-.72-2.5-2.96-2.5-4.76 0-3.88 2.82-7.44 8.13-7.44 4.27 0 7.59 3.04 7.59 7.11 0 4.24-2.67 7.65-6.4 7.65-1.25 0-2.42-.65-2.82-1.42l-.77 2.93c-.28 1.07-.1 2.4-.55 3.33A12 12 0 1012 0z" />
+         </svg></a> <a href="#" class="w-10 h-10 bg-warm-gray/20 rounded-full flex items-center justify-center hover:bg-gold hover:text-charcoal transition-colors" aria-label="YouTube">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+         </svg></a>
+       </div>
+      </div><!-- Quick Links -->
+      <div>
+       <h4 class="font-display text-lg font-semibold mb-4">Quick Links</h4>
+       <ul class="space-y-3">
+        <li><a href="#categories" class="text-warm-gray hover:text-gold transition-colors">Categories</a></li>
+        <li><a href="#trending" class="text-warm-gray hover:text-gold transition-colors">Trending</a></li>
+        <li><a href="#blog" class="text-warm-gray hover:text-gold transition-colors">Blog</a></li>
+        <li><a href="#trust" class="text-warm-gray hover:text-gold transition-colors">About Us</a></li>
+       </ul>
+      </div><!-- Legal -->
+      <div>
+       <h4 class="font-display text-lg font-semibold mb-4">Legal</h4>
+       <ul class="space-y-3">
+        <li><a href="#" class="text-warm-gray hover:text-gold transition-colors">Privacy Policy</a></li>
+        <li><a href="#" class="text-warm-gray hover:text-gold transition-colors">Terms of Service</a></li>
+        <li><a href="#" class="text-warm-gray hover:text-gold transition-colors">Affiliate Disclosure</a></li>
+        <li><a href="#" class="text-warm-gray hover:text-gold transition-colors">Contact Us</a></li>
+       </ul>
+      </div>
+     </div><!-- Affiliate Disclosure -->
+     <div class="border-t border-warm-gray/20 pt-8 mb-8">
+      <div class="bg-warm-gray/10 rounded-2xl p-6">
+       <h4 class="font-semibold text-sm mb-2 flex items-center">
+        <svg class="w-4 h-4 mr-2 text-gold" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+        </svg> Affiliate Disclosure</h4>
+       <p class="text-warm-gray text-sm leading-relaxed">As an Amazon Associate, we earn from qualifying purchases. This means we may receive a small commission when you click on product links and make a purchase at no additional cost to you. This helps support our website and allows us to continue providing valuable content and recommendations.</p>
+      </div>
+     </div><!-- Copyright -->
+     <div class="text-center text-warm-gray text-sm">
+      <p>© 2025 GlowEra. All rights reserved. Made with ✨ for your glow-up journey.</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      hero_headline: 'Upgrade Your Glow. Elevate Your Life.',
+      hero_subheadline: 'Discover premium glow-up products trusted by thousands. Transform your confidence with our expertly curated collection of skincare, grooming, and self-care essentials.',
+      cta_button_text: 'Shop Best Picks',
+      newsletter_headline: 'Get Weekly Glow Up Tips',
+      primary_color: '#C9A962',
+      secondary_color: '#1A1A1A',
+      background_color: '#FAF8F5',
+      text_color: '#6B6B6B',
+      accent_color: '#E8E4DD'
+    };
+
+    let currentData = [];
+    let recordCount = 0;
+
+    // Data handler for newsletter subscriptions
+    const dataHandler = {
+      onDataChanged(data) {
+        currentData = data;
+        recordCount = data.length;
+        updateSubscriberCount();
+      }
+    };
+
+    function updateSubscriberCount() {
+      // Could display subscriber count somewhere if needed
+    }
+
+    // Initialize Data SDK
+    async function initDataSdk() {
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize Data SDK');
+        }
+      }
+    }
+
+    // Initialize Element SDK
+    function initElementSdk() {
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            // Update hero headline
+            const heroHeadline = document.getElementById('hero-headline');
+            if (heroHeadline) {
+              const headlineText = config.hero_headline || defaultConfig.hero_headline;
+              const parts = headlineText.split('.');
+              if (parts.length > 1) {
+                heroHeadline.innerHTML = `${parts[0]}.<br/><span class="text-gold">${parts.slice(1).join('.').trim()}</span>`;
+              } else {
+                heroHeadline.textContent = headlineText;
+              }
+            }
+
+            // Update hero subheadline
+            const heroSubheadline = document.getElementById('hero-subheadline');
+            if (heroSubheadline) {
+              heroSubheadline.textContent = config.hero_subheadline || defaultConfig.hero_subheadline;
+            }
+
+            // Update CTA button
+            const ctaButton = document.getElementById('cta-button');
+            if (ctaButton) {
+              const buttonText = config.cta_button_text || defaultConfig.cta_button_text;
+              ctaButton.innerHTML = `<span>${buttonText}</span><svg class="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>`;
+            }
+
+            // Update newsletter headline
+            const newsletterHeadline = document.getElementById('newsletter-headline');
+            if (newsletterHeadline) {
+              newsletterHeadline.textContent = config.newsletter_headline || defaultConfig.newsletter_headline;
+            }
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.primary_color || defaultConfig.primary_color,
+                set: (value) => {
+                  config.primary_color = value;
+                  window.elementSdk.setConfig({ primary_color: value });
+                }
+              },
+              {
+                get: () => config.secondary_color || defaultConfig.secondary_color,
+                set: (value) => {
+                  config.secondary_color = value;
+                  window.elementSdk.setConfig({ secondary_color: value });
+                }
+              },
+              {
+                get: () => config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                }
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  config.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                }
+              },
+              {
+                get: () => config.accent_color || defaultConfig.accent_color,
+                set: (value) => {
+                  config.accent_color = value;
+                  window.elementSdk.setConfig({ accent_color: value });
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ['hero_headline', config.hero_headline || defaultConfig.hero_headline],
+            ['hero_subheadline', config.hero_subheadline || defaultConfig.hero_subheadline],
+            ['cta_button_text', config.cta_button_text || defaultConfig.cta_button_text],
+            ['newsletter_headline', config.newsletter_headline || defaultConfig.newsletter_headline]
+          ])
+        });
+      }
+    }
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      
+      // Close mobile menu when clicking a link
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    // Newsletter form submission
+    const newsletterForm = document.getElementById('newsletter-form');
+    const emailInput = document.getElementById('email-input');
+    const subscribeBtn = document.getElementById('subscribe-btn');
+    const formMessage = document.getElementById('form-message');
+
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const email = emailInput.value.trim();
+        
+        if (!email) {
+          showMessage('Please enter a valid email address.', 'error');
+          return;
+        }
+
+        // Check if already subscribed
+        const alreadySubscribed = currentData.some(item => item.email === email);
+        if (alreadySubscribed) {
+          showMessage('You\'re already subscribed! Check your inbox for weekly tips.', 'info');
+          return;
+        }
+
+        // Check data limit
+        if (recordCount >= 999) {
+          showMessage('Our list is full! Please try again later.', 'error');
+          return;
+        }
+
+        // Show loading state
+        subscribeBtn.disabled = true;
+        subscribeBtn.textContent = 'Subscribing...';
+
+        if (window.dataSdk) {
+          const result = await window.dataSdk.create({
+            email: email,
+            subscribed_at: new Date().toISOString()
+          });
+
+          if (result.isOk) {
+            showMessage('🎉 Welcome to GlowEra! Check your inbox for your first glow-up tips.', 'success');
+            emailInput.value = '';
+          } else {
+            showMessage('Something went wrong. Please try again.', 'error');
+          }
+        } else {
+          // Fallback if SDK not available
+          showMessage('🎉 Thanks for subscribing!', 'success');
+          emailInput.value = '';
+        }
+
+        // Reset button
+        subscribeBtn.disabled = false;
+        subscribeBtn.textContent = 'Subscribe';
+      });
+    }
+
+    function showMessage(message, type) {
+      if (formMessage) {
+        formMessage.textContent = message;
+        formMessage.classList.remove('hidden', 'text-green-400', 'text-red-400', 'text-gold');
+        
+        if (type === 'success') {
+          formMessage.classList.add('text-green-400');
+        } else if (type === 'error') {
+          formMessage.classList.add('text-red-400');
+        } else {
+          formMessage.classList.add('text-gold');
+        }
+
+        // Hide message after 5 seconds
+        setTimeout(() => {
+          formMessage.classList.add('hidden');
+        }, 5000);
+      }
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href !== '#') {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        }
+      });
+    });
+
+    // Navbar background on scroll
+    const nav = document.getElementById('main-nav');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.scrollY;
+      
+      if (currentScroll > 50) {
+        nav.classList.add('shadow-sm');
+      } else {
+        nav.classList.remove('shadow-sm');
+      }
+      
+      lastScroll = currentScroll;
+    });
+
+    // Initialize SDKs
+    initDataSdk();
+    initElementSdk();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d5a42acc358c151',t:'MTc3MjM5MDExNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
